@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Your Estimate — Motorly{% endblock %}
+
+{% block content %}
+<section class="result-page">
+  <div class="result-heading">
+    <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> Your Motorly estimate</p>
+    <h1>A clearer view<br>of <em>what it's worth.</em></h1>
+  </div>
+  <div class="result-layout">
+    <div class="result-card">
+      <div class="result-card-top">
+        <span class="result-label"><span class="result-pulse"></span> Estimated selling price</span>
+        <span class="result-mark" aria-hidden="true">M.</span>
+      </div>
+      <p class="prediction-value">{{ "%.2f"|format(prediction) }}</p>
+      <p class="result-units">In the same units as the training dataset</p>
+      <div class="result-divider"></div>
+      <p class="result-disclaimer">A helpful starting point, not a guaranteed sale price. Final value can vary with condition, location and market timing.</p>
+      <a class="button button-light" href="{{ url_for('main.prediction_form') }}">Estimate another car <span aria-hidden="true">↗</span></a>
+    </div>
+    <aside class="vehicle-summary">
+      <p class="eyebrow eyebrow-dark">Your vehicle</p>
+      <h2>{{ inputs['Car_Name'].strip() }}</h2>
+      <p class="vehicle-subtitle">{{ inputs['Year'] }} <span>·</span> {{ inputs['Transmission'] }} <span>·</span> {{ inputs['Fuel_Type'] }}</p>
+      <dl class="details">
+        <div><dt>Present price</dt><dd>{{ "%.2f"|format(inputs['Present_Price']) }}</dd></div>
+        <div><dt>Distance driven</dt><dd>{{ "{:,}".format(inputs['Kms_Driven']) }} km</dd></div>
+        <div><dt>Seller type</dt><dd>{{ inputs['Seller_Type'] }}</dd></div>
+        <div><dt>Previous owners</dt><dd>{{ inputs['Owner'] }}</dd></div>
+      </dl>
+      <a class="text-link text-link-dark" href="{{ url_for('main.about') }}">About this estimate <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111414">
+  <meta name="description" content="A clear, data-driven estimate for your next car sale.">
+  <title>{% block title %}Motorly — Car Price Intelligence{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header" data-site-header>
+    <div class="nav-shell">
+      <a class="brand" href="{{ url_for('main.home') }}" aria-label="Motorly home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>MOTORLY<span class="brand-period">.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu" data-menu-toggle>
+        <span></span><span></span>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Main navigation" data-site-nav>
+        <a class="{% if request.endpoint == 'main.home' %}is-active{% endif %}" href="{{ url_for('main.home') }}">Home</a>
+        <a class="{% if request.endpoint in ['main.prediction_form', 'main.prediction_result'] %}is-active{% endif %}" href="{{ url_for('main.prediction_form') }}">Predict</a>
+        <a class="{% if request.endpoint == 'main.about' %}is-active{% endif %}" href="{{ url_for('main.about') }}">About</a>
+        <a class="nav-cta" href="{{ url_for('main.prediction_form') }}">Get an estimate <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand footer-brand" href="{{ url_for('main.home') }}">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>MOTORLY<span class="brand-period">.</span></span>
+      </a>
+      <p>Thoughtful estimates for confident decisions.</p>
+      <span class="footer-note">Predictions are estimates, not guaranteed sale prices.</span>
+      <span class="copyright">© Motorly</span>
+    </div>
+  </footer>
+</body>
+</html>

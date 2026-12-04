@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}About Motorly — How Your Estimate Works{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+  <p class="eyebrow"><span class="eyebrow-line"></span> About Motorly</p>
+  <h1>Good decisions<br>start with <em>good information.</em></h1>
+  <p>Motorly turns the details you know about your car into a thoughtful, data-led estimate to help you decide what comes next.</p>
+</section>
+
+<section class="about-image" role="img" aria-label="A premium car photographed on a quiet road">
+  <div class="about-image-caption"><span class="caption-dot"></span> Designed for the road ahead</div>
+</section>
+
+<section class="about-content">
+  <div>
+    <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> Behind the estimate</p>
+    <h2>Human context.<br><em>Machine precision.</em></h2>
+  </div>
+  <div class="about-copy">
+    <p>The estimate uses a Gradient Boosting model selected after comparing four regression approaches on a held-out test set. Your vehicle's details are passed through the same preprocessing pipeline used during training.</p>
+    <p>It considers the model name, manufacturing year, present price, kilometres driven, fuel type, seller type, transmission and previous owners.</p>
+    <p>Think of the result as a practical reference point. It is not a formal appraisal, and real sale prices also depend on vehicle condition, local demand and the timing of the sale.</p>
+  </div>
+</section>
+
+<section class="feature-band">
+  <div class="feature-band-title">
+    <p class="eyebrow"><span class="eyebrow-line"></span> Eight signals</p>
+    <h2>The details<br>that shape value.</h2>
+  </div>
+  <ul class="feature-list">
+    <li><span>01</span> Model name</li>
+    <li><span>02</span> Manufacturing year</li>
+    <li><span>03</span> Present price</li>
+    <li><span>04</span> Kilometres driven</li>
+    <li><span>05</span> Fuel type</li>
+    <li><span>06</span> Seller type</li>
+    <li><span>07</span> Transmission</li>
+    <li><span>08</span> Previous owners</li>
+  </ul>
+</section>
+
+<section class="about-cta">
+  <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> Ready when you are</p>
+  <h2>Make your next move<br><em>with more confidence.</em></h2>
+  <a class="button button-dark" href="{{ url_for('main.prediction_form') }}">Get an estimate <span aria-hidden="true">↗</span></a>
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Motorly — Know What Your Car Is Worth{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-image" role="img" aria-label="A premium sports car on a mountain road"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-content">
+    <p class="eyebrow"><span class="eyebrow-line"></span> A smarter way to sell</p>
+    <h1>Know your car's<br><em>true value.</em></h1>
+    <p class="hero-copy">A considered estimate, shaped by your car's details and a machine-learning model trained on real listings.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="{{ url_for('main.prediction_form') }}">Find your estimate <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="{{ url_for('main.about') }}">How it works <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="hero-caption"><span class="caption-dot"></span> Your next move, made clearer.</div>
+  <div class="hero-index" aria-hidden="true">01 <span>/ 03</span></div>
+</section>
+
+<section class="proof-strip" aria-label="Model overview">
+  <div class="proof-intro">Clarity behind<br>every estimate.</div>
+  <div class="proof-stat"><strong>08</strong><span>vehicle details<br>considered</span></div>
+  <div class="proof-stat"><strong>04</strong><span>models benchmarked<br>for accuracy</span></div>
+  <div class="proof-stat proof-note"><span class="proof-star" aria-hidden="true">✳</span><span>Built on the car details<br>that move the market.</span></div>
+</section>
+
+<section class="section how-section">
+  <div class="section-heading">
+    <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> The Motorly approach</p>
+    <h2>Less guesswork.<br><em>More good decisions.</em></h2>
+    <p class="section-copy">A few useful details are all it takes to bring your car's value into focus.</p>
+  </div>
+  <div class="steps">
+    <article class="step">
+      <span class="step-number">01</span>
+      <div class="step-icon" aria-hidden="true">⌕</div>
+      <h3>Tell us about your car</h3>
+      <p>Choose the make, year, mileage and key specifications.</p>
+    </article>
+    <article class="step">
+      <span class="step-number">02</span>
+      <div class="step-icon" aria-hidden="true">⌁</div>
+      <h3>We read the details</h3>
+      <p>The fitted model weighs the information against patterns learned from listings.</p>
+    </article>
+    <article class="step">
+      <span class="step-number">03</span>
+      <div class="step-icon" aria-hidden="true">↗</div>
+      <h3>Get a clear estimate</h3>
+      <p>See a useful starting point for your next conversation or decision.</p>
+    </article>
+  </div>
+</section>
+
+<section class="closing-cta">
+  <div>
+    <p class="eyebrow"><span class="eyebrow-line"></span> Make your next move</p>
+    <h2>Your car has a story.<br><em>Let's find its value.</em></h2>
+  </div>
+  <a class="button button-light" href="{{ url_for('main.prediction_form') }}">Get your estimate <span aria-hidden="true">↗</span></a>
+</section>
+{% endblock %}

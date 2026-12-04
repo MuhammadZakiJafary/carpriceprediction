@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Estimate Your Car — Motorly{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> Your estimate starts here</p>
+  <h1>Tell us about<br><em>your car.</em></h1>
+  <p>Share a few details and we'll create an estimate using the same features our model learned from.</p>
+</section>
+
+<section class="form-layout">
+  <aside class="form-aside">
+    <span class="aside-index">01 <span>/ 08</span></span>
+    <h2>Details that<br>make a difference.</h2>
+    <p>Every field helps shape your estimate. Use the vehicle's current details for the most relevant result.</p>
+    <div class="aside-rule"></div>
+    <p class="aside-footnote"><span aria-hidden="true">✳</span> Your information is used only to calculate this estimate.</p>
+  </aside>
+
+  <div class="form-card">
+    <div class="form-card-heading">
+      <div>
+        <p class="eyebrow eyebrow-dark">Vehicle profile</p>
+        <h2>Car specifications</h2>
+      </div>
+      <span class="required-note"><span>*</span> Required</span>
+    </div>
+
+    {% if error_message %}
+    <div class="alert" role="alert" tabindex="-1" data-form-alert>{{ error_message }}</div>
+    {% else %}
+    <div class="form-feedback" role="status" aria-live="polite" data-form-feedback></div>
+    {% endif %}
+
+    <form action="{{ url_for('main.prediction_result') }}" method="post" data-prediction-form data-current-year="{{ current_year }}">
+      <div class="form-grid">
+        <div class="form-field form-field-wide">
+          <label for="Car_Name">Car model <span>*</span></label>
+          <select id="Car_Name" name="Car_Name" required {% if errors.get('Car_Name') %}aria-describedby="Car_Name-error" aria-invalid="true"{% endif %}>
+            <option value="">Choose your car</option>
+            {% for item in choices.get('Car_Name', []) %}
+            <option value="{{ item }}" {% if values.get('Car_Name') == item %}selected{% endif %}>{{ item.strip() }}</option>
+            {% endfor %}
+          </select>
+          {% if errors.get('Car_Name') %}<span class="field-error" id="Car_Name-error">{{ errors['Car_Name'] }}</span>{% endif %}
+        </div>
+
+        <div class="form-field">
+          <label for="Year">Manufacturing year <span>*</span></label>
+          <input id="Year" name="Year" type="number" inputmode="numeric" min="1900" max="{{ current_year }}" step="1" placeholder="e.g. 2018" value="{{ values.get('Year', '') }}" required {% if errors.get('Year') %}aria-describedby="Year-error" aria-invalid="true"{% endif %}>
+          {% if errors.get('Year') %}<span class="field-error" id="Year-error">{{ errors['Year'] }}</span>{% endif %}
+        </div>
+
+        <div class="form-field">
+          <label for="Present_Price">Present price <span>*</span></label>
+          <div class="input-with-suffix">
+            <input id="Present_Price" name="Present_Price" type="number" inputmode="decimal" min="0.01" step="any" placeholder="e.g. 8.50" value="{{ values.get('Present_Price', '') }}" required aria-describedby="price-help{% if errors.get('Present_Price') %} Present_Price-error{% endif %}" {% if errors.get('Present_Price') %}aria-invalid="true"{% endif %}>
+            <span class="input-suffix">dataset units</span>
+          </div>
+          <span class="input-help" id="price-help">Use the same units as your source listing.</span>
+          {% if errors.get('Present_Price') %}<span class="field-error" id="Present_Price-error">{{ errors['Present_Price'] }}</span>{% endif %}
+        </div>
+
+        <div class="form-field">
+          <label for="Kms_Driven">Kilometres driven <span>*</span></label>
+          <div class="input-with-suffix">
+            <input id="Kms_Driven" name="Kms_Driven" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 42,000" value="{{ values.get('Kms_Driven', '') }}" required {% if errors.get('Kms_Driven') %}aria-describedby="Kms_Driven-error" aria-invalid="true"{% endif %}>
+            <span class="input-suffix">km</span>
+          </div>
+          {% if errors.get('Kms_Driven') %}<span class="field-error" id="Kms_Driven-error">{{ errors['Kms_Driven'] }}</span>{% endif %}
+        </div>
+
+        <div class="form-field">
+          <label for="Fuel_Type">Fuel type <span>*</span></label>
+          <select id="Fuel_Type" name="Fuel_Type" required {% if errors.get('Fuel_Type') %}aria-describedby="Fuel_Type-error" aria-invalid="true"{% endif %}>
+            <option value="">Choose fuel</option>
+            {% for item in choices.get('Fuel_Type', []) %}
+            <option value="{{ item }}" {% if values.get('Fuel_Type') == item %}selected{% endif %}>{{ item }}</option>
+            {% endfor %}
+          </select>
+          {% if errors.get('Fuel_Type') %}<span class="field-error" id="Fuel_Type-error">{{ errors['Fuel_Type'] }}</span>{% endif %}
+        </div>
+
+        <div class="form-field">
+          <label for="Seller_Type">Seller type <span>*</span></label>
+          <select id="Seller_Type" name="Seller_Type" required {% if errors.get('Seller_Type') %}aria-describedby="Seller_Type-error" aria-invalid="true"{% endif %}>
+            <option value="">Choose seller type</option>
+            {% for item in choices.get('Seller_Type', []) %}
+            <option value="{{ item }}" {% if values.get('Seller_Type') == item %}selected{% endif %}>{{ item }}</option>
+            {% endfor %}
+          </select>
+          {% if errors.get('Seller_Type') %}<span class="field-error" id="Seller_Type-error">{{ errors['Seller_Type'] }}</span>{% endif %}
+        </div>
+
+        <div class="form-field">
+          <label for="Transmission">Transmission <span>*</span></label>
+          <select id="Transmission" name="Transmission" required {% if errors.get('Transmission') %}aria-describedby="Transmission-error" aria-invalid="true"{% endif %}>
+            <option value="">Choose transmission</option>
+            {% for item in choices.get('Transmission', []) %}
+            <option value="{{ item }}" {% if values.get('Transmission') == item %}selected{% endif %}>{{ item }}</option>
+            {% endfor %}
+          </select>
+          {% if errors.get('Transmission') %}<span class="field-error" id="Transmission-error">{{ errors['Transmission'] }}</span>{% endif %}
+        </div>
+
+        <div class="form-field">
+          <label for="Owner">Previous owners <span>*</span></label>
+          <input id="Owner" name="Owner" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 1" value="{{ values.get('Owner', '') }}" required {% if errors.get('Owner') %}aria-describedby="Owner-error" aria-invalid="true"{% endif %}>
+          {% if errors.get('Owner') %}<span class="field-error" id="Owner-error">{{ errors['Owner'] }}</span>{% endif %}
+        </div>
+      </div>
+      <div class="form-submit">
+        <p><span>*</span> All details are required for an estimate.</p>
+        <button class="button button-dark" type="submit">Calculate my estimate <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}
